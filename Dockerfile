@@ -346,5 +346,7 @@ HEALTHCHECK --interval=30s --timeout=10s --start-period=30s --retries=3 \
 # boot (#254, #259). Starting it as a non-root uid on purpose (`--user 997:997`,
 # a Kubernetes runAsUser) is supported: the entrypoint skips the chown and the
 # drop, and needs /app/data to be writable by that uid.
-ENTRYPOINT ["dumb-init", "--", "/usr/local/bin/docker-entrypoint.sh"]
+COPY cloudrun-entrypoint.sh /usr/local/bin/cloudrun-entrypoint.sh
+RUN chmod +x /usr/local/bin/cloudrun-entrypoint.sh
+ENTRYPOINT ["dumb-init", "--", "/usr/local/bin/cloudrun-entrypoint.sh", "/usr/local/bin/docker-entrypoint.sh"]
 CMD ["node", "dist/main"]
