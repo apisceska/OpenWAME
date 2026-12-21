@@ -46,14 +46,26 @@ save_backup() {
   TOKEN=$(get_token) || return 0
   echo "[backup] Saving /app/data to gs://$GCS_BACKUP_BUCKET/backups/openwa-data.tar.gz..."
   tar --ignore-failed-read \
+    --exclude='./media' \
+    --exclude='*/media' \
+    --exclude='./uploads' \
     --exclude='*/Cache' \
+    --exclude='*/Cache_Data' \
+    --exclude='*/Media Cache' \
     --exclude='*/Code Cache' \
     --exclude='*/GPUCache' \
     --exclude='*/GrShaderCache' \
     --exclude='*/ShaderCache' \
     --exclude='*/DawnCache' \
+    --exclude='*/DawnGraphiteCache' \
+    --exclude='*/DawnWebGPUCache' \
     --exclude='*/Crashpad' \
     --exclude='*/Service Worker/CacheStorage' \
+    --exclude='*/Service Worker/ScriptCache' \
+    --exclude='*/blob_storage' \
+    --exclude='*/Safe Browsing*' \
+    --exclude='*/OptimizationGuide*' \
+    --exclude='*/BrowserMetrics*' \
     --exclude='SingletonLock' \
     --exclude='SingletonSocket' \
     --exclude='SingletonCookie' \
